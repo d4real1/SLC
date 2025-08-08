@@ -1,0 +1,2184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SLC Tiling | Premium Tiling Services in Birmingham</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c6e78;
+            --primary-dark: #1a4a52;
+            --secondary: #e9b44c;
+            --accent: #d74e09;
+            --dark: #1a3a40;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --transition: all 0.3s ease;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.15);
+            --border-radius: 12px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: #333;
+            line-height: 1.7;
+            background-color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1.2;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .section-title h2 {
+            font-size: 3.2rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 5px;
+            background-color: var(--accent);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 3px;
+        }
+        
+        .section-title p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 20px auto 0;
+            color: var(--gray);
+            font-weight: 500;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 16px 38px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 17px;
+            transition: var(--transition);
+            text-align: center;
+            cursor: pointer;
+            border: none;
+            outline: none;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background-color: rgba(0,0,0,0.1);
+            transition: var(--transition);
+            z-index: -1;
+        }
+        
+        .btn:hover:after {
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-primary:hover {
+            background-color: #c04507;
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--dark);
+            border: 3px solid var(--dark);
+            font-weight: 700;
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--dark);
+            color: white;
+            transform: translateY(-5px);
+            border-color: var(--dark);
+        }
+        
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-admin {
+            background-color: var(--primary-dark);
+            color: white;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .logo h1 {
+            font-size: 30px;
+            margin-left: 12px;
+            color: var(--primary);
+            transition: var(--transition);
+            letter-spacing: -0.5px;
+        }
+        
+        .logo:hover h1 {
+            color: var(--primary-dark);
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        .logo-icon {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+        
+        .logo:hover .logo-icon {
+            transform: rotate(-5deg) scale(1.05);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 700;
+            font-size: 17px;
+            transition: var(--transition);
+            position: relative;
+            padding: 8px 0;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+        
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: var(--accent);
+            bottom: 0;
+            left: 0;
+            transition: var(--transition);
+            border-radius: 3px;
+        }
+        
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 26px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--dark);
+            z-index: 1001;
+            transition: var(--transition);
+        }
+        
+        .mobile-menu-btn:hover {
+            color: var(--accent);
+        }
+        
+        /* Floating CTA */
+        .floating-cta {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .floating-cta .btn {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 58, 64, 0.85), rgba(26, 58, 64, 0.92)), url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+            height: 100vh;
+            min-height: 800px;
+            display: flex;
+            align-items: center;
+            color: white;
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 850px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 4.2rem;
+            margin-bottom: 25px;
+            color: white;
+            line-height: 1.15;
+            font-weight: 900;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            font-weight: 500;
+        }
+        
+        .hero-btns {
+            display: flex;
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 50px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        .stat-icon {
+            font-size: 2.8rem;
+            color: var(--secondary);
+            margin-right: 20px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .stat-content h3 {
+            font-size: 2.8rem;
+            color: white;
+            line-height: 1;
+            margin-bottom: 5px;
+            font-weight: 800;
+        }
+        
+        .stat-content p {
+            font-size: 1.1rem;
+            margin: 0;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+        
+        .checkatrade-badge {
+            display: inline-flex;
+            align-items: center;
+            background: linear-gradient(to right, #00a651, #008e46);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            margin-top: 30px;
+            font-size: 17px;
+            transition: var(--transition);
+            text-decoration: none;
+            box-shadow: var(--shadow);
+            gap: 10px;
+        }
+        
+        .checkatrade-badge:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        /* Services Section */
+        .services {
+            background-color: var(--light);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .services::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="none" stroke="%232c6e78" stroke-width="1" stroke-opacity="0.1" /></svg>');
+            top: -150px;
+            right: -150px;
+            opacity: 0.3;
+            z-index: 0;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .service-img {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .service-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        
+        .service-card:hover .service-img img {
+            transform: scale(1.1);
+        }
+        
+        .service-content {
+            padding: 30px;
+        }
+        
+        .service-content h3 {
+            font-size: 1.7rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .service-content h3 i {
+            color: var(--accent);
+        }
+        
+        .service-content p {
+            margin-bottom: 25px;
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+        
+        .service-link {
+            color: var(--primary);
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            transition: var(--transition);
+            font-size: 1.1rem;
+            gap: 8px;
+        }
+        
+        .service-link:hover {
+            color: var(--accent);
+        }
+        
+        .service-link i {
+            transition: var(--transition);
+        }
+        
+        .service-link:hover i {
+            transform: translateX(5px);
+        }
+        
+        /* Portfolio Section */
+        .portfolio {
+            position: relative;
+            background: linear-gradient(to bottom, #f9f9f9, #ffffff);
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .portfolio-item {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            height: 350px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(44, 110, 120, 0.95), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: flex-start;
+            padding: 30px;
+            text-align: left;
+            color: white;
+            opacity: 1;
+            transition: var(--transition);
+        }
+        
+        .portfolio-overlay h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .portfolio-overlay p {
+            margin-bottom: 0;
+            font-size: 1.1rem;
+        }
+        
+        .portfolio-controls {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 50px;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .testimonials::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="none" stroke="white" stroke-width="1" stroke-opacity="0.1" /></svg>');
+            bottom: -100px;
+            left: -100px;
+            opacity: 0.3;
+            z-index: 0;
+        }
+        
+        .testimonials .section-title h2 {
+            color: white;
+        }
+        
+        .testimonial-container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .testimonial-slider {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+        }
+        
+        .testimonial-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        
+        .testimonial-card {
+            min-width: 100%;
+            padding: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-sizing: border-box;
+        }
+        
+        .testimonial-text {
+            font-size: 1.3rem;
+            font-style: italic;
+            margin-bottom: 30px;
+            line-height: 1.8;
+            position: relative;
+            padding-left: 40px;
+            font-weight: 500;
+        }
+        
+        .testimonial-text:before {
+            content: """;
+            position: absolute;
+            left: 0;
+            top: -30px;
+            font-size: 6rem;
+            color: rgba(255, 255, 255, 0.2);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+        
+        .testimonial-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .testimonial-author {
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .testimonial-location {
+            font-size: 1rem;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .rating {
+            display: flex;
+            margin-bottom: 20px;
+            gap: 3px;
+        }
+        
+        .rating i {
+            color: var(--secondary);
+            font-size: 22px;
+        }
+        
+        .slider-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+            gap: 12px;
+        }
+        
+        .slider-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .slider-dot.active {
+            background: var(--secondary);
+            transform: scale(1.3);
+        }
+        
+        /* Quote Process */
+        .quote-process {
+            background-color: var(--light);
+        }
+        
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 35px;
+            margin-top: 50px;
+        }
+        
+        .process-step {
+            text-align: center;
+            padding: 40px 30px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+            border-top: 4px solid var(--accent);
+        }
+        
+        .process-step:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .step-number {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin: 0 auto 25px;
+            box-shadow: var(--shadow);
+        }
+        
+        .process-step h3 {
+            font-size: 1.7rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .process-step p {
+            font-size: 1.1rem;
+            color: var(--gray);
+        }
+        
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(to right, var(--primary) 50%, white 50%);
+            position: relative;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .contact-info {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 70px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .contact-info h2 {
+            color: white;
+            margin-bottom: 40px;
+            font-size: 2.3rem;
+        }
+        
+        .contact-details {
+            margin-bottom: 50px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            gap: 20px;
+        }
+        
+        .contact-icon {
+            font-size: 28px;
+            color: var(--secondary);
+            min-width: 40px;
+            text-align: center;
+        }
+        
+        .contact-form {
+            padding: 70px;
+        }
+        
+        .contact-form h2 {
+            font-size: 2.3rem;
+            margin-bottom: 30px;
+            color: var(--primary);
+        }
+        
+        .form-group {
+            margin-bottom: 30px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 16px 24px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 17px;
+            font-family: 'Open Sans', sans-serif;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(44, 110, 120, 0.2);
+        }
+        
+        textarea.form-control {
+            min-height: 180px;
+            resize: vertical;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        
+        /* Trust Badges */
+        .trust-badges {
+            background-color: var(--light);
+            padding: 70px 0;
+        }
+        
+        .badges-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        
+        .badge-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            min-width: 220px;
+        }
+        
+        .badge-item:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .badge-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: white;
+        }
+        
+        .badge-item h3 {
+            font-size: 1.3rem;
+            text-align: center;
+            color: var(--dark);
+        }
+        
+        /* FAQ Section */
+        .faq {
+            background-color: white;
+        }
+        
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .accordion {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .accordion-item {
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .accordion-item:last-child {
+            border-bottom: none;
+        }
+        
+        .accordion-header {
+            padding: 25px 30px;
+            background-color: white;
+            border: none;
+            width: 100%;
+            text-align: left;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--dark);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+        
+        .accordion-header:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .accordion-header i {
+            transition: var(--transition);
+        }
+        
+        .accordion-content {
+            padding: 0 30px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background-color: #f9f9f9;
+        }
+        
+        .accordion-content p {
+            padding: 0 0 30px;
+            font-size: 1.1rem;
+            color: var(--gray);
+        }
+        
+        .accordion-item.active .accordion-header {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .accordion-item.active .accordion-header i {
+            transform: rotate(180deg);
+        }
+        
+        .accordion-item.active .accordion-content {
+            max-height: 500px;
+        }
+        
+        /* Admin Portal */
+        .admin-portal {
+            background-color: #f0f5f7;
+            padding: 100px 0;
+            display: none; /* Hidden by default */
+        }
+        
+        .admin-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .admin-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 30px 40px;
+        }
+        
+        .admin-header h2 {
+            color: white;
+            font-size: 2.2rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .admin-header h2 i {
+            color: var(--secondary);
+        }
+        
+        .admin-content {
+            padding: 40px;
+        }
+        
+        .admin-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .search-box {
+            flex: 1;
+            max-width: 400px;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 14px 20px 14px 50px;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            font-size: 16px;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+        
+        .filter-controls {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .filter-controls select {
+            padding: 12px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            font-size: 16px;
+        }
+        
+        .quotes-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .quotes-table th {
+            background-color: var(--light-gray);
+            padding: 15px 20px;
+            text-align: left;
+            font-weight: 700;
+            color: var(--dark);
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .quotes-table td {
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .quotes-table tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .status-pending {
+            background-color: #fff8e1;
+            color: #ff9800;
+        }
+        
+        .status-contacted {
+            background-color: #e8f5e9;
+            color: #4caf50;
+        }
+        
+        .status-completed {
+            background-color: #e3f2fd;
+            color: #2196f3;
+        }
+        
+        .action-btn {
+            padding: 8px 15px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .action-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-contact {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-archive {
+            background-color: var(--accent);
+            color: white;
+            margin-left: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(to bottom, var(--dark), #13282d);
+            color: white;
+            padding: 100px 0 40px;
+            position: relative;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+        
+        .footer-col h3 {
+            color: var(--secondary);
+            margin-bottom: 30px;
+            font-size: 1.7rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .footer-col h3:after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent);
+            bottom: 0;
+            left: 0;
+            border-radius: 2px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.1);
+            color: white;
+            transition: var(--transition);
+            font-size: 20px;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--accent);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+            font-size: 1rem;
+        }
+        
+        .admin-login {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .hero h1 {
+                font-size: 3.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact {
+                background: var(--primary);
+                padding: 80px 0;
+                background: linear-gradient(to bottom, var(--primary), white);
+            }
+            
+            .contact-info {
+                padding: 50px;
+            }
+            
+            .contact-form {
+                padding: 50px;
+            }
+            
+            .hero h1 {
+                font-size: 3.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.25rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: fixed;
+                top: 0;
+                right: 0;
+                height: 100vh;
+                width: 300px;
+                background: white;
+                flex-direction: column;
+                padding: 120px 40px 40px;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+                z-index: 999;
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+            }
+            
+            nav ul.show {
+                display: flex;
+                transform: translateX(0);
+            }
+            
+            nav ul li {
+                margin: 18px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .hero-stats {
+                gap: 25px;
+            }
+            
+            .stat-content h3 {
+                font-size: 2.2rem;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 350px;
+            }
+            
+            .section-title h2 {
+                font-size: 2.4rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .portfolio-item {
+                height: 400px;
+            }
+            
+            .admin-controls {
+                flex-direction: column;
+            }
+            
+            .search-box {
+                max-width: 100%;
+            margin-bottom: 20px;
+            }
+            
+            .filter-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .quotes-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .header-container {
+                flex-wrap: wrap;
+            }
+            
+            .logo h1 {
+                font-size: 26px;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+            
+            .stat-item {
+                width: 100%;
+            }
+            
+            .floating-cta {
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .floating-cta .btn {
+                padding: 14px 24px;
+                font-size: 16px;
+            }
+            
+            .contact-info,
+            .contact-form {
+                padding: 30px;
+            }
+            
+            .admin-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating CTA -->
+    <div class="floating-cta">
+        <a href="tel:07552973019" class="btn btn-primary">
+            <i class="fas fa-phone"></i> Call Now
+        </a>
+        <a href="https://wa.me/447552973019" class="btn btn-whatsapp" target="_blank">
+            <i class="fab fa-whatsapp"></i> WhatsApp
+        </a>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-border-style"></i>
+                </div>
+                <h1>SLC <span>Tiling</span></h1>
+            </a>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#quote">Process</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#admin-login" id="admin-login-link">Admin</a></li>
+                </ul>
+                <button class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+            <a href="#contact" class="btn btn-primary">Get a Quote</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Premium Tiling Services in Birmingham</h1>
+                <p>Transform your space with SLC Tiling's expert craftsmanship. With over 15 years of experience, we deliver exceptional tiling solutions for homes and businesses across the West Midlands.</p>
+                <div class="hero-btns">
+                    <a href="#portfolio" class="btn btn-primary">View Our Projects</a>
+                    <a href="#contact" class="btn btn-secondary">Book Free Consultation</a>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>15+</h3>
+                            <p>Years Experience</p>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>650+</h3>
+                            <p>Projects Completed</p>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>9.8/10</h3>
+                            <p>Customer Satisfaction</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="https://www.checkatrade.com/trades/slctiling1100375" class="checkatrade-badge" target="_blank">
+                    <i class="fas fa-check-circle"></i> Checkatrade Verified
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Premium Services</h2>
+                <p>Professional tiling solutions for residential and commercial properties across Birmingham and the West Midlands</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80" alt="Bathroom Tiling">
+                    </div>
+                    <div class="service-content">
+                        <h3><i class="fas fa-bath"></i> Bathroom Tiling</h3>
+                        <p>Transform your bathroom with our expert waterproof tile installation for walls, floors, and shower areas. We use premium materials to create beautiful, functional spaces that last for years.</p>
+                        <a href="#contact" class="service-link">Get a Custom Quote <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1600566753051-0a71fc8eec73?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80" alt="Kitchen Tiling">
+                    </div>
+                    <div class="service-content">
+                        <h3><i class="fas fa-utensils"></i> Kitchen Tiling</h3>
+                        <p>Beautiful and durable kitchen backsplashes and flooring that withstands heavy traffic while enhancing your cooking space with style and practicality. Heat-resistant and easy to clean.</p>
+                        <a href="#contact" class="service-link">Get a Custom Quote <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1593696140826-c58b021acf8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80" alt="Floor Tiling">
+                    </div>
+                    <div class="service-content">
+                        <h3><i class="fas fa-home"></i> Floor Tiling</h3>
+                        <p>Expert floor tile installation for any room in your home or office. We work with ceramic, porcelain, natural stone, and luxury vinyl to create stunning, durable floors that transform your space.</p>
+                        <a href="#contact" class="service-link">Get a Custom Quote <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio" id="portfolio">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Recent Projects</h2>
+                <p>Explore our completed tiling projects across Birmingham and surrounding areas</p>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1615529162924-f8605388463a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Modern Bathroom">
+                    <div class="portfolio-overlay">
+                        <h3>Modern Bathroom</h3>
+                        <p>Large format tiles with waterproof installation in Sutton Coldfield</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1592229505726-cf121b1d0b1a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Kitchen Project">
+                    <div class="portfolio-overlay">
+                        <h3>Kitchen Backsplash</h3>
+                        <p>Subway tile pattern with dark grout in Birmingham B76</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Living Room Project">
+                    <div class="portfolio-overlay">
+                        <h3>Living Room Floor</h3>
+                        <p>Wood-look porcelain tiles in Birmingham B18</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Shower Project">
+                    <div class="portfolio-overlay">
+                        <h3>Walk-in Shower</h3>
+                        <p>Mosaic tile feature wall in Birmingham B37</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="portfolio-controls">
+                <a href="#contact" class="btn btn-primary">Book a Site Visit</a>
+                <a href="https://www.checkatrade.com/trades/slctiling1100375/albums/dzp4ZFsVQHv85GWVTuST" class="btn btn-secondary" target="_blank">View Full Portfolio</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Badges -->
+    <section class="trust-badges">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose SLC Tiling</h2>
+                <p>Our commitment to quality and customer satisfaction</p>
+            </div>
+            <div class="badges-container">
+                <div class="badge-item">
+                    <div class="badge-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3>10-Year Guarantee</h3>
+                </div>
+                
+                <div class="badge-item">
+                    <div class="badge-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Fully Insured</h3>
+                </div>
+                
+                <div class="badge-item">
+                    <div class="badge-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>Checkatrade Verified</h3>
+                </div>
+                
+                <div class="badge-item">
+                    <div class="badge-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>On-Time Completion</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Customer Testimonials</h2>
+                <p>Hear what our clients say about our tiling services</p>
+            </div>
+            <div class="testimonial-container">
+                <div class="testimonial-slider">
+                    <div class="testimonial-track">
+                        <!-- Testimonial 1 -->
+                        <div class="testimonial-card">
+                            <div class="rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial-text">"I have recently employed Steve on multiple bathroom renovations, and he has never failed me. Always informative, kept me updated on his progress, and all the customers have been happy with his work. A true professional who takes pride in his craft."</p>
+                            <div class="testimonial-meta">
+                                <span class="testimonial-author">Amar A.</span>
+                                <span class="testimonial-location"><i class="fas fa-map-marker-alt"></i> B90, Birmingham</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Testimonial 2 -->
+                        <div class="testimonial-card">
+                            <div class="rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial-text">"I had my kitchen floor tiled in April - amazing work, clean, tidy & professional. Steve arrived on time each day and left the space spotless. The attention to detail was exceptional. Will definitely use SLC Tiling for future projects."</p>
+                            <div class="testimonial-meta">
+                                <span class="testimonial-author">Verified Reviewer</span>
+                                <span class="testimonial-location"><i class="fas fa-map-marker-alt"></i> B76, Birmingham</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Testimonial 3 -->
+                        <div class="testimonial-card">
+                            <div class="rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <p class="testimonial-text">"I recently used SLC Tiling and couldn't be happier with their work! As someone unfamiliar with tiling, they patiently explained all my options and did a fantastic job. Very helpful, polite, and they cleaned up after themselves. Highly recommend!"</p>
+                            <div class="testimonial-meta">
+                                <span class="testimonial-author">Verified Reviewer</span>
+                                <span class="testimonial-location"><i class="fas fa-map-marker-alt"></i> B37, Birmingham</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="slider-nav">
+                    <div class="slider-dot active" data-index="0"></div>
+                    <div class="slider-dot" data-index="1"></div>
+                    <div class="slider-dot" data-index="2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Process Section -->
+    <section class="quote-process" id="quote">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Simple 4-Step Process</h2>
+                <p>Getting your tiling project started is quick and easy</p>
+            </div>
+            
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h3>Free Consultation</h3>
+                    <p>Contact us for a free consultation to discuss your vision, requirements, and preferences.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h3>Site Visit & Measure</h3>
+                    <p>We'll visit your property to take precise measurements and assess the space for your project.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h3>Detailed Quote</h3>
+                    <p>Receive a transparent, itemized quote with no hidden costs within 24 hours.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h3>Project Start</h3>
+                    <p>Once approved, we'll schedule and complete your project with minimal disruption.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+                <p>Common questions about our tiling services</p>
+            </div>
+            
+            <div class="faq-container">
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            How long does a bathroom tiling project take? 
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <p>Most standard bathroom tiling projects take between 3-5 days depending on the size and complexity. Larger projects or those requiring extensive preparation may take up to 7 days. We provide a detailed timeline during your free consultation.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            Do you supply the tiles or do I need to purchase them?
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <p>We offer both options! We can supply premium tiles at trade prices, or you're welcome to purchase your own. We'll provide guidance on quantities and suitable tile types for your project either way.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            What areas of Birmingham do you serve?
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <p>We serve all areas within 25 miles of Birmingham city center, including Sutton Coldfield, Solihull, Edgbaston, Moseley, Harborne, and surrounding West Midlands areas. Contact us to confirm if we cover your location.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            Do you offer a guarantee on your work?
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <p>Yes! All our tiling work comes with a comprehensive 10-year guarantee. This covers workmanship and ensures your tiles remain secure and looking beautiful for years to come.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h2>Get In Touch</h2>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h3>Location</h3>
+                                <p>Birmingham, UK</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h3>Phone</h3>
+                                <p>07552 973019</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <h3>WhatsApp</h3>
+                                <p>07552 973019</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h3>Calling Hours</h3>
+                                <p>Mon-Fri: 8am-6pm</p>
+                                <p>Sat: 9am-1pm</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="https://wa.me/447552973019" class="btn btn-whatsapp" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Message on WhatsApp
+                    </a>
+                </div>
+                <div class="contact-form">
+                    <h2>Request a Quote</h2>
+                    <form id="quote-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Full Name *</label>
+                                <input type="text" id="name" class="form-control" placeholder="Your Name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" class="form-control" placeholder="Your Phone" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="service">Service Required *</label>
+                            <select id="service" class="form-control" required>
+                                <option value="">Select a service</option>
+                                <option value="bathroom">Bathroom Tiling</option>
+                                <option value="kitchen">Kitchen Tiling</option>
+                                <option value="floor">Floor Tiling</option>
+                                <option value="shower">Shower Installation</option>
+                                <option value="other">Other Project</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="location">Project Location *</label>
+                            <input type="text" id="location" class="form-control" placeholder="Postcode or Area" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Project Details *</label>
+                            <textarea id="message" class="form-control" placeholder="Describe your project, room dimensions, preferred materials, timeline, etc." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Request Free Quote</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Portal -->
+    <section class="admin-portal" id="admin">
+        <div class="container">
+            <div class="section-title">
+                <h2>Admin Portal</h2>
+                <p>Manage your quote requests and customer inquiries</p>
+            </div>
+            
+            <div class="admin-container">
+                <div class="admin-header">
+                    <h2><i class="fas fa-lock"></i> Quote Request Management</h2>
+                </div>
+                
+                <div class="admin-content">
+                    <div class="admin-controls">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="search-input" placeholder="Search quotes...">
+                        </div>
+                        
+                        <div class="filter-controls">
+                            <select id="status-filter">
+                                <option value="all">All Statuses</option>
+                                <option value="pending">Pending</option>
+                                <option value="contacted">Contacted</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                            
+                            <select id="service-filter">
+                                <option value="all">All Services</option>
+                                <option value="bathroom">Bathroom</option>
+                                <option value="kitchen">Kitchen</option>
+                                <option value="floor">Floor</option>
+                                <option value="shower">Shower</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table class="quotes-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Contact</th>
+                                    <th>Service</th>
+                                    <th>Location</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="quotes-table-body">
+                                <tr>
+                                    <td>John Smith</td>
+                                    <td>07123 456789</td>
+                                    <td>Bathroom Tiling</td>
+                                    <td>B15, Birmingham</td>
+                                    <td>10 Aug 2023</td>
+                                    <td><span class="status-badge status-pending">Pending</span></td>
+                                    <td>
+                                        <button class="action-btn btn-contact">Contact</button>
+                                        <button class="action-btn btn-archive">Archive</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Sarah Johnson</td>
+                                    <td>07234 567890</td>
+                                    <td>Kitchen Tiling</td>
+                                    <td>B76, Sutton Coldfield</td>
+                                    <td>8 Aug 2023</td>
+                                    <td><span class="status-badge status-contacted">Contacted</span></td>
+                                    <td>
+                                        <button class="action-btn btn-contact">Follow Up</button>
+                                        <button class="action-btn btn-archive">Archive</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Michael Brown</td>
+                                    <td>07345 678901</td>
+                                    <td>Floor Tiling</td>
+                                    <td>B37, Birmingham</td>
+                                    <td>5 Aug 2023</td>
+                                    <td><span class="status-badge status-completed">Completed</span></td>
+                                    <td>
+                                        <button class="action-btn btn-contact">Review</button>
+                                        <button class="action-btn btn-archive">Archive</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Emma Wilson</td>
+                                    <td>07456 789012</td>
+                                    <td>Shower Installation</td>
+                                    <td>B90, Birmingham</td>
+                                    <td>2 Aug 2023</td>
+                                    <td><span class="status-badge status-pending">Pending</span></td>
+                                    <td>
+                                        <button class="action-btn btn-contact">Contact</button>
+                                        <button class="action-btn btn-archive">Archive</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="admin-login">
+                        <button class="btn btn-admin" id="admin-logout">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>SLC Tiling</h3>
+                    <p>Professional tiling services for residential and commercial properties in Birmingham and surrounding areas with 15+ years of experience.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                        <a href="https://wa.me/447552973019" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Bathroom Tiling</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Kitchen Tiling</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Floor Tiling</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Shower Installation</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Commercial Tiling</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#services"><i class="fas fa-chevron-right"></i> Services</a></li>
+                        <li><a href="#portfolio"><i class="fas fa-chevron-right"></i> Portfolio</a></li>
+                        <li><a href="#testimonials"><i class="fas fa-chevron-right"></i> Testimonials</a></li>
+                        <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Birmingham, UK</a></li>
+                        <li><a href="tel:07552973019"><i class="fas fa-phone-alt"></i> 07552 973019</a></li>
+                        <li><a href="https://wa.me/447552973019" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> Mon-Fri: 8am-6pm</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> Sat: 9am-1pm</a></li>
+                        <li><a href="https://www.checkatrade.com/trades/slctiling1100375" target="_blank"><i class="fas fa-check-circle"></i> Checkatrade Verified</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 SLC Tiling. All Rights Reserved. | Designed with <i class="fas fa-heart" style="color: var(--accent);"></i> for Birmingham homeowners</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const navMenu = document.getElementById('nav-menu');
+            navMenu.classList.toggle('show');
+            this.innerHTML = navMenu.classList.contains('show') ? 
+                '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (window.innerWidth < 768) {
+                        document.getElementById('nav-menu').classList.remove('show');
+                        document.getElementById('mobile-menu-btn').innerHTML = '<i class="fas fa-bars"></i>';
+                    }
+                }
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.boxShadow = '0 5px 15px rgba(0,0,0,0.1)';
+            } else {
+                header.style.boxShadow = '0 2px 15px rgba(0,0,0,0.1)';
+            }
+        });
+
+        // Form submission
+        document.getElementById('quote-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simple validation
+            const name = document.getElementById('name').value;
+            const service = document.getElementById('service').value;
+            
+            if(name && service) {
+                alert(`Thank you for your inquiry ${name}! We'll contact you shortly about your ${service} project.`);
+                this.reset();
+            }
+        });
+
+        // Testimonial slider
+        const track = document.querySelector('.testimonial-track');
+        const dots = document.querySelectorAll('.slider-dot');
+        let currentIndex = 0;
+        
+        function showTestimonial(index) {
+            currentIndex = index;
+            track.style.transform = `translateX(-${index * 100}%)`;
+            
+            // Update dots
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        }
+        
+        // Dot navigation
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                showTestimonial(index);
+            });
+        });
+        
+        // Auto-rotate testimonials
+        setInterval(() => {
+            currentIndex = (currentIndex + 1) % dots.length;
+            showTestimonial(currentIndex);
+        }, 6000);
+        
+        // Initialize
+        showTestimonial(0);
+        
+        // Accordion functionality
+        const accordionItems = document.querySelectorAll('.accordion-item');
+        
+        accordionItems.forEach(item => {
+            const header = item.querySelector('.accordion-header');
+            
+            header.addEventListener('click', () => {
+                // Close other items
+                accordionItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                
+                // Toggle current item
+                item.classList.toggle('active');
+            });
+        });
+        
+        // Quote table filtering
+        const statusFilter = document.getElementById('status-filter');
+        const serviceFilter = document.getElementById('service-filter');
+        const searchInput = document.getElementById('search-input');
+        const tableBody = document.getElementById('quotes-table-body');
+        
+        function filterQuotes() {
+            const statusValue = statusFilter.value;
+            const serviceValue = serviceFilter.value;
+            const searchValue = searchInput.value.toLowerCase();
+            
+            const rows = tableBody.getElementsByTagName('tr');
+            
+            for (let i = 0; i < rows.length; i++) {
+                const row = rows[i];
+                const status = row.cells[5].textContent.toLowerCase();
+                const service = row.cells[2].textContent.toLowerCase();
+                const name = row.cells[0].textContent.toLowerCase();
+                const location = row.cells[3].textContent.toLowerCase();
+                
+                const statusMatch = statusValue === 'all' || status.includes(statusValue);
+                const serviceMatch = serviceValue === 'all' || service.includes(serviceValue);
+                const searchMatch = name.includes(searchValue) || location.includes(searchValue);
+                
+                if (statusMatch && serviceMatch && searchMatch) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            }
+        }
+        
+        statusFilter.addEventListener('change', filterQuotes);
+        serviceFilter.addEventListener('change', filterQuotes);
+        searchInput.addEventListener('input', filterQuotes);
+        
+        // Admin login functionality
+        document.getElementById('admin-login-link').addEventListener('click', function(e) {
+            e.preventDefault();
+            const password = prompt('Please enter admin password:');
+            if (password === 'SLCAdmin2023') {
+                document.querySelector('.admin-portal').style.display = 'block';
+                document.getElementById('admin').scrollIntoView({behavior: 'smooth'});
+                alert('Login successful! Welcome to your admin dashboard.');
+            } else {
+                alert('Incorrect password. Please try again.');
+            }
+        });
+        
+        // Admin logout
+        document.getElementById('admin-logout').addEventListener('click', function() {
+            document.querySelector('.admin-portal').style.display = 'none';
+            alert('You have been logged out.');
+        });
+    </script>
+</body>
+</html>
